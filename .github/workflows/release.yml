@@ -84,26 +84,3 @@ jobs:
         with:
           files: package.tgz
           token: ${{ secrets.CUSTOM_GITHUB_TOKEN }}
-
-  # Can't publish to JSR as they publish TS files, but we have a build/bundle step...
-  # release-jsr:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v4
-
-  #     - uses: oven-sh/setup-bun@v1
-  #       with:
-  #         bun-version: latest
-
-  #     - name: Download Artifacts
-  #       uses: actions/download-artifact@v4
-  #       with:
-  #         name: build-artifacts
-
-  #     - name: Install Dependencies 📥
-  #       run: |
-  #         bun install
-
-  #       - name: Publish to JSR
-  #         run: npx jsr publish
